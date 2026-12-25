@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Use-case map",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "minLength": 1
+    },
+    "use_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "function": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "product": {
+            "type": "string",
+            "minLength": 1
+          },
+          "persona": {
+            "type": "string",
+            "minLength": 1
+          },
+          "example": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "evidence_strength": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "pain_relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "rank_score": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "title",
+          "function",
+          "capability",
+          "product",
+          "persona",
+          "example",
+          "reason",
+          "fact_ids",
+          "evidence_strength",
+          "pain_relevance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "company",
+    "use_cases"
+  ],
+  "additionalProperties": false
+}

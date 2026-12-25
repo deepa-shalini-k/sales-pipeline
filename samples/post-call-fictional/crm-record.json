@@ -1,0 +1,27 @@
+{
+  "system": "salesforce",
+  "record": {
+    "account_name": "Fenwick Bio",
+    "lead_source": null,
+    "contact_role": "Head of R&D Informatics",
+    "stage": "Discovery",
+    "next_step": "Meeting with the CSO",
+    "next_step_date": "2026-10-20",
+    "close_date": null,
+    "amount": null,
+    "qualification_score": 75.0,
+    "qualification_verdict": "ready_for_ae",
+    "meddpicc_metrics": "confirmed: Literature reviews eat about 30 hours per scientist each month.",
+    "meddpicc_economic_buyer": "confirmed: Our CSO signs anything over 20,000 euros. That is not me.",
+    "meddpicc_decision_criteria": "confirmed: We would compare on citation accuracy and price.",
+    "meddpicc_decision_process": "unknown",
+    "meddpicc_paper_process": "unknown",
+    "meddpicc_identify_pain": "confirmed: Literature reviews eat about 30 hours per scientist each month.",
+    "meddpicc_champion": "confirmed: I will set up a meeting with the CSO and I will make the case for a pilot.",
+    "meddpicc_competition": "unknown"
+  },
+  "missing_required": [
+    "lead_source"
+  ],
+  "rejected": []
+}

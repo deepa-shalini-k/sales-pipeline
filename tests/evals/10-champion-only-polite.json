@@ -1,0 +1,31 @@
+{
+  "id": "10-champion-only-polite",
+  "company": "Bramling Labs",
+  "call_date": "2026-10-20",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Bramling Labs, 2026-10-20.\n\nAttendee: Oskar, scientist.\nOskar said: \"This looks really cool, I enjoyed the demo.\"\nOskar said: \"I have no idea about budget or how buying works here.\"\nWe did not discuss any problem they have today.\nNext step: we will send a recording of the demo. No date agreed. First conversation.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "unknown",
+      "economic_buyer": "unknown",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "unknown",
+      "champion": "unknown",
+      "competition": "unknown"
+    },
+    "verdict": "nurture",
+    "disqualifiers": [],
+    "missing_required": [
+      "next_step_date"
+    ],
+    "must_be_null": [
+      "amount",
+      "close_date",
+      "next_step_date"
+    ],
+    "values": {
+      "stage": "Qualification"
+    }
+  }
+}

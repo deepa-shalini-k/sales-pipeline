@@ -1,0 +1,33 @@
+{
+  "id": "02-early",
+  "company": "Kestrel Biologics",
+  "call_date": "2026-10-07",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Kestrel Biologics, 2026-10-07.\n\nAttendee: Tom, Head of R&D Informatics. First intro call, 20 minutes.\nTom said: \"Our scientists wait weeks for my three people to write analysis scripts.\"\nTom asked what the product does. We talked about the demo.\nNext step: not agreed. Tom said they would think about it.\nThis was a first conversation about fit.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "unknown",
+      "economic_buyer": "unknown",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "confirmed",
+      "champion": "unknown",
+      "competition": "unknown"
+    },
+    "verdict": "nurture",
+    "disqualifiers": [],
+    "missing_required": [
+      "next_step",
+      "next_step_date"
+    ],
+    "must_be_null": [
+      "amount",
+      "close_date",
+      "next_step",
+      "next_step_date"
+    ],
+    "values": {
+      "stage": "Qualification"
+    }
+  }
+}

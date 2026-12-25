@@ -1,0 +1,11 @@
+{
+  "name": "sales-pipeline",
+  "displayName": "Sales Pipeline",
+  "version": "0.1.0",
+  "description": "Config-driven sales development pipeline: find well-timed accounts, research them, draft grounded outreach, and turn call notes into a qualification score, CRM record and AE handoff. Never sends anything.",
+  "author": { "name": "Deepa Shalini K" },
+  "homepage": "https://github.com/deepa-shalini-k/sales-pipeline",
+  "repository": "https://github.com/deepa-shalini-k/sales-pipeline",
+  "license": "MIT",
+  "keywords": ["sales", "bdr", "outreach", "meddpicc", "crm"]
+}

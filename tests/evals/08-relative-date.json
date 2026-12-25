@@ -1,0 +1,29 @@
+{
+  "id": "08-relative-date",
+  "company": "Fenwick Bio",
+  "call_date": "2026-10-15",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Fenwick Bio, 2026-10-15.\n\nAttendee: Sam, Head of R&D Informatics.\nSam said: \"Literature reviews eat about 30 hours per scientist each month.\"\nSam said: \"Our CSO signs anything over 20,000 euros. That is not me.\"\nSam said: \"I will set up a meeting with the CSO and I will make the case for a pilot.\"\nSam said: \"We would compare on citation accuracy and price.\"\nNext step: meeting with the CSO next Tuesday, which is 2026-10-20. We are in discovery.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "confirmed",
+      "economic_buyer": "confirmed",
+      "decision_criteria": "confirmed",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "confirmed",
+      "champion": "confirmed",
+      "competition": "unknown"
+    },
+    "verdict": "ready_for_ae",
+    "disqualifiers": [],
+    "missing_required": [],
+    "must_be_null": [
+      "amount",
+      "close_date"
+    ],
+    "values": {
+      "next_step_date": "2026-10-20",
+      "stage": "Discovery"
+    }
+  }
+}

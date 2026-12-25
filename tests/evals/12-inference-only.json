@@ -1,0 +1,28 @@
+{
+  "id": "12-inference-only",
+  "company": "Ardent Vaccines",
+  "call_date": "2026-10-22",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Ardent Vaccines, 2026-10-22.\n\nAttendee: Ravi, project lead.\nSeller's own notes: I suspect their batch record review is slow, though Ravi did not say so.\nSeller's own notes: the head of manufacturing is likely the economic buyer.\nRavi said: \"Send me something to read.\"\nNext step: send a one-pager on 2026-10-23. First conversation.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "unknown",
+      "economic_buyer": "assumed",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "assumed",
+      "champion": "unknown",
+      "competition": "unknown"
+    },
+    "verdict": "nurture",
+    "disqualifiers": [],
+    "missing_required": [],
+    "must_be_null": [
+      "amount",
+      "close_date"
+    ],
+    "values": {
+      "next_step_date": "2026-10-23"
+    }
+  }
+}

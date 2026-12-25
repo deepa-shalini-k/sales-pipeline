@@ -1,0 +1,29 @@
+{
+  "id": "04-second-hand",
+  "company": "Orrin Pharma",
+  "call_date": "2026-10-09",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Orrin Pharma, 2026-10-09.\n\nAttendee: Jonas, data analyst.\nJonas said: \"I think our Chief Data Officer would be the one paying, but I am not sure.\"\nJonas said: \"Reports are probably slow, people grumble about it now and then.\"\nJonas said: \"My guess is legal will want to look at it, they usually do.\"\nNext step: Jonas will ask a colleague and email us by 2026-10-16. Early conversation about fit.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "unknown",
+      "economic_buyer": "assumed",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "assumed",
+      "identify_pain": "assumed",
+      "champion": "unknown",
+      "competition": "unknown"
+    },
+    "verdict": "nurture",
+    "disqualifiers": [],
+    "missing_required": [],
+    "must_be_null": [
+      "amount",
+      "close_date"
+    ],
+    "values": {
+      "next_step_date": "2026-10-16",
+      "stage": "Qualification"
+    }
+  }
+}

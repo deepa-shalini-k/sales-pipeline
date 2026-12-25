@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Call plan",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "minLength": 1
+    },
+    "persona": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "element": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "element",
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 8,
+      "maxItems": 10
+    },
+    "objections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "objection": {
+            "type": "string",
+            "minLength": 1
+          },
+          "response": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "objection",
+          "response"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "demo_idea": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "company",
+    "persona",
+    "goal",
+    "questions",
+    "objections",
+    "demo_idea"
+  ],
+  "additionalProperties": false
+}

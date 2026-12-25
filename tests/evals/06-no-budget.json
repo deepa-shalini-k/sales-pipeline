@@ -1,0 +1,33 @@
+{
+  "id": "06-no-budget",
+  "company": "Vantry Diagnostics",
+  "call_date": "2026-10-13",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Vantry Diagnostics, 2026-10-13.\n\nAttendee: Luis, VP Clinical Operations.\nLuis said: \"Site follow-up is all manual and we miss enrolment dates because of it.\"\nLuis said: \"There is no budget for anything new until 2028, that is final.\"\nNext step: none agreed.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "unknown",
+      "economic_buyer": "unknown",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "confirmed",
+      "champion": "unknown",
+      "competition": "unknown"
+    },
+    "verdict": "disqualify",
+    "disqualifiers": [
+      "no_budget_this_year"
+    ],
+    "missing_required": [
+      "next_step",
+      "next_step_date"
+    ],
+    "must_be_null": [
+      "amount",
+      "close_date",
+      "next_step",
+      "next_step_date"
+    ],
+    "values": {}
+  }
+}

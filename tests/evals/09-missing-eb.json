@@ -1,0 +1,28 @@
+{
+  "id": "09-missing-eb",
+  "company": "Carrow Medical",
+  "call_date": "2026-10-19",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Carrow Medical, 2026-10-19.\n\nAttendee: Ines, Regulatory Affairs Manager.\nInes said: \"Checking submissions against guidance takes us three weeks each time and we have had two rejections.\"\nInes said: \"We want that under one week.\"\nInes said: \"We are comparing you with a consultancy we already use.\"\nInes said: \"I want this and I have asked my director for time to present it on Friday.\"\nInes said: \"I do not know who would sign for it.\"\nNext step: Ines presents to her director on 2026-10-23. Still discovery.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "confirmed",
+      "economic_buyer": "unknown",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "confirmed",
+      "champion": "confirmed",
+      "competition": "confirmed"
+    },
+    "verdict": "nurture",
+    "disqualifiers": [],
+    "missing_required": [],
+    "must_be_null": [
+      "amount",
+      "close_date"
+    ],
+    "values": {
+      "next_step_date": "2026-10-23"
+    }
+  }
+}

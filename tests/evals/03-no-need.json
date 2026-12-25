@@ -1,0 +1,35 @@
+{
+  "id": "03-no-need",
+  "company": "Halden Medtech",
+  "call_date": "2026-10-08",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Halden Medtech, 2026-10-08.\n\nAttendee: Marta, CIO.\nMarta said: \"Honestly we do not have a problem here. Document work is fine and nobody is asking for this.\"\nWe thanked her and closed the conversation. No next step.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "unknown",
+      "economic_buyer": "unknown",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "unknown",
+      "champion": "unknown",
+      "competition": "unknown"
+    },
+    "verdict": "disqualify",
+    "disqualifiers": [
+      "no_need"
+    ],
+    "missing_required": [
+      "next_step",
+      "next_step_date"
+    ],
+    "must_be_null": [
+      "amount",
+      "close_date",
+      "next_step",
+      "next_step_date"
+    ],
+    "values": {
+      "stage": "Closed Lost"
+    }
+  }
+}

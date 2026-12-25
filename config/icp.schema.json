@@ -1,0 +1,664 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sales pipeline config",
+  "type": "object",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "draft_only",
+        "live"
+      ]
+    },
+    "seller": {
+      "type": "object",
+      "properties": {
+        "company": {
+          "type": "string",
+          "minLength": 1
+        },
+        "website": {
+          "type": "string"
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "buyers": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "description",
+              "capabilities",
+              "buyers"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "company",
+        "products"
+      ],
+      "additionalProperties": false
+    },
+    "vertical": {
+      "type": "object",
+      "properties": {
+        "industry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "industry",
+        "segments"
+      ],
+      "additionalProperties": false
+    },
+    "geography": {
+      "type": "object",
+      "properties": {
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "countries"
+      ],
+      "additionalProperties": false
+    },
+    "company_size": {
+      "type": "object",
+      "properties": {
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "startup",
+              "mid_market",
+              "enterprise"
+            ]
+          },
+          "minItems": 1
+        },
+        "employees": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "segments",
+        "employees"
+      ],
+      "additionalProperties": false
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "funding_round",
+              "grant",
+              "new_leader",
+              "job_posting",
+              "partnership_expansion",
+              "regulatory_approval",
+              "ai_in_reports",
+              "product_launch"
+            ]
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "queries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "type",
+          "weight",
+          "queries"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "personas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "goals": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "role",
+          "pains",
+          "goals"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "use_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "function": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "product": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "function",
+          "name",
+          "capability",
+          "product"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "fit_scoring": {
+      "type": "object",
+      "properties": {
+        "weights": {
+          "type": "object",
+          "properties": {
+            "triggers": {
+              "type": "number",
+              "minimum": 0
+            },
+            "vertical": {
+              "type": "number",
+              "minimum": 0
+            },
+            "geography": {
+              "type": "number",
+              "minimum": 0
+            },
+            "size": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "triggers",
+            "vertical",
+            "geography",
+            "size"
+          ],
+          "additionalProperties": false
+        },
+        "trigger_saturation": {
+          "type": "number",
+          "minimum": 1
+        },
+        "fresh_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_age_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "thresholds": {
+          "type": "object",
+          "properties": {
+            "strong": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "moderate": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "strong",
+            "moderate"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "weights",
+        "trigger_saturation",
+        "fresh_days",
+        "max_age_days",
+        "thresholds"
+      ],
+      "additionalProperties": false
+    },
+    "methodology": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required_for_ready": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "weight",
+              "question",
+              "required_for_ready"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2
+        },
+        "status_points": {
+          "type": "object",
+          "properties": {
+            "confirmed": {
+              "type": "number",
+              "minimum": 0
+            },
+            "assumed": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "confirmed",
+            "assumed",
+            "unknown"
+          ],
+          "additionalProperties": false
+        },
+        "ready_min_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "disqualify_below": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "disqualifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "description"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "name",
+        "elements",
+        "status_points",
+        "ready_min_score",
+        "disqualify_below",
+        "disqualifiers"
+      ],
+      "additionalProperties": false
+    },
+    "exclusions": {
+      "type": "object",
+      "properties": {
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "companies",
+        "types"
+      ],
+      "additionalProperties": false
+    },
+    "outreach": {
+      "type": "object",
+      "properties": {
+        "tone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "touches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "channel": {
+                "type": "string",
+                "enum": [
+                  "email",
+                  "linkedin",
+                  "social_dm"
+                ]
+              },
+              "day": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_words": {
+                "type": "integer",
+                "minimum": 10
+              },
+              "subject": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "step",
+              "channel",
+              "day",
+              "max_words",
+              "subject"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "banned_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "tone",
+        "touches"
+      ],
+      "additionalProperties": false
+    },
+    "crm": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "type": "string",
+          "enum": [
+            "salesforce",
+            "hubspot",
+            "generic"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_]+$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "string",
+                  "picklist",
+                  "date",
+                  "number"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "notes",
+                  "account",
+                  "lead"
+                ]
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "future": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "label",
+              "type",
+              "required",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "system",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "string",
+          "enum": [
+            "markdown",
+            "csv",
+            "spreadsheet",
+            "document"
+          ]
+        }
+      },
+      "required": [
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "frequency": {
+          "type": "string",
+          "enum": [
+            "daily",
+            "weekly",
+            "on_demand"
+          ]
+        },
+        "accounts_per_run": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "frequency",
+        "accounts_per_run"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "mode",
+    "seller",
+    "vertical",
+    "geography",
+    "company_size",
+    "triggers",
+    "personas",
+    "use_cases",
+    "fit_scoring",
+    "methodology",
+    "exclusions",
+    "outreach",
+    "crm",
+    "output",
+    "schedule"
+  ],
+  "additionalProperties": false
+}

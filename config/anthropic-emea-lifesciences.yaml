@@ -1,0 +1,117 @@
+# Public work sample. Not prepared by or on behalf of Anthropic. Nothing is sent.
+mode: draft_only
+seller:
+  company: Anthropic
+  website: https://www.anthropic.com
+  products:
+    # Check names and descriptions against claude.com before a run; the catalogue changes.
+    - id: claude_enterprise
+      name: Claude Enterprise
+      description: "Claude for whole organisations, with admin, security and data controls"
+      capabilities: [documents, web pages, data analysis, research]
+      buyers: [CIO, Chief Data Officer, function leaders]
+    - id: claude_code
+      name: Claude Code
+      description: "Agentic coding tool that works in the terminal, IDE, desktop and web"
+      capabilities: [coding, data analysis]
+      buyers: [engineering leaders, informatics and data teams]
+    - id: claude_api
+      name: Claude API
+      description: "Claude models for building into your own products and workflows"
+      capabilities: [documents, web pages, coding, data analysis, browser tasks]
+      buyers: [CTO, AI and data platform leaders]
+    - id: claude_m365
+      name: Claude for Microsoft 365
+      description: "Claude working with Microsoft 365 files and data"
+      capabilities: [documents, data analysis]
+      buyers: [CIO, operations leaders]
+    - id: claude_google
+      name: Claude for Google Workspace
+      description: "Claude in Google Docs, Sheets and Slides"
+      capabilities: [documents, data analysis]
+      buyers: [CIO, operations leaders]
+vertical:
+  industry: life sciences
+  segments: [biotech, pharma, cro, medtech]
+geography:
+  countries: [Ireland, United Kingdom, France, Germany, Netherlands, Belgium, Luxembourg, Switzerland, Austria, Denmark, Sweden, Norway, Finland, Iceland, Spain, Portugal, Italy, Poland, Czechia, Estonia, Latvia, Lithuania, Hungary, Greece, Romania, Israel, United Arab Emirates, Saudi Arabia, South Africa]
+company_size:
+  segments: [mid_market, enterprise, startup]
+  employees: {min: 50, max: 200000}
+triggers:
+  - {type: funding_round, weight: 4, queries: ["biotech raises Series B Europe", "medtech funding round Europe AI"]}
+  - {type: grant, weight: 2, queries: ["EIC Accelerator biotech award", "Horizon Europe health data AI company"]}
+  - {type: new_leader, weight: 4, queries: ["appoints Chief Data Officer pharma Europe", "appoints Chief Digital Officer biotech"]}
+  - {type: job_posting, weight: 3, queries: ["hiring data scientist clinical trials Europe", "hiring LLM engineer pharma"]}
+  - {type: partnership_expansion, weight: 3, queries: ["European biotech AI partnership announcement", "CRO expansion Europe announcement"]}
+  - {type: regulatory_approval, weight: 2, queries: ["CE mark approval medtech announcement", "European Commission marketing authorisation biotech"]}
+  - {type: ai_in_reports, weight: 3, queries: ["pharma annual report generative AI Europe"]}
+personas:
+  - role: Head of R&D Informatics
+    pains: ["Scientific data and documents are spread across systems", "Small informatics team, long request queue"]
+    goals: ["Give scientists self-serve analysis", "Ship internal tools faster"]
+  - role: VP Clinical Operations
+    pains: ["Trial documents take weeks to draft and check", "Site and vendor follow-up is manual"]
+    goals: ["Shorter study start-up", "Fewer document errors"]
+  - role: Chief Data Officer
+    pains: ["AI pilots that never reach production", "Governance and data residency questions"]
+    goals: ["A governed route from pilot to production"]
+  - role: CIO
+    pains: ["Unapproved AI tool use", "Security and compliance review load"]
+    goals: ["One approved assistant with admin controls"]
+use_cases:
+  - {function: R&D, name: "Literature and patent review with cited summaries", capability: documents, product: claude_enterprise}
+  - {function: R&D, name: "Analysis pipelines and internal tools built by informatics teams", capability: coding, product: claude_code}
+  - {function: Clinical operations, name: "First drafts and consistency checks of protocols and study reports", capability: documents, product: claude_api}
+  - {function: Regulatory, name: "Comparing submissions against guidance", capability: documents, product: claude_enterprise}
+  - {function: Quality, name: "Triage and trend analysis of deviations and complaints", capability: data analysis, product: claude_api}
+  - {function: Commercial, name: "Account and market research from public web pages", capability: web pages, product: claude_enterprise}
+fit_scoring:
+  weights: {triggers: 55, vertical: 20, geography: 15, size: 10}
+  trigger_saturation: 7
+  fresh_days: 90
+  max_age_days: 365
+  thresholds: {strong: 70, moderate: 50}
+methodology:
+  name: MEDDPICC
+  elements:
+    - {id: metrics, name: Metrics, weight: 2, required_for_ready: false, question: "What number would have to move for this to be worth doing, and what is it today?"}
+    - {id: economic_buyer, name: Economic buyer, weight: 2, required_for_ready: true, question: "Who signs off the budget for this?"}
+    - {id: decision_criteria, name: Decision criteria, weight: 1, required_for_ready: false, question: "What will you compare options on?"}
+    - {id: decision_process, name: Decision process, weight: 1, required_for_ready: false, question: "What are the steps from here to a decision, and who is in each?"}
+    - {id: paper_process, name: Paper process, weight: 1, required_for_ready: false, question: "What do legal, security and procurement need, and how long does it take?"}
+    - {id: identify_pain, name: Identify pain, weight: 2, required_for_ready: true, question: "What goes wrong today, and what does it cost you?"}
+    - {id: champion, name: Champion, weight: 2, required_for_ready: false, question: "Who inside wants this to happen and will push for it?"}
+    - {id: competition, name: Competition, weight: 1, required_for_ready: false, question: "What else are you considering, including doing nothing or building it?"}
+  status_points: {confirmed: 1, assumed: 0.5, unknown: 0}
+  ready_min_score: 60
+  disqualify_below: 0
+  disqualifiers:
+    - {id: no_need, description: "The buyer says there is no problem to solve"}
+    - {id: no_budget_this_year, description: "The buyer says there is no budget for at least 12 months"}
+    - {id: locked_in, description: "A competing solution was just bought or renewed for a long term"}
+exclusions:
+  companies: [Anthropic]
+  types: [university, government agency, investor, consultancy]
+outreach:
+  tone: "plain, specific, short; one question per message"
+  touches:
+    - {step: 1, channel: email, day: 1, max_words: 110, subject: true}
+    - {step: 2, channel: email, day: 4, max_words: 80, subject: true}
+    - {step: 3, channel: linkedin, day: 9, max_words: 50, subject: false}
+crm:
+  system: salesforce
+  fields:
+    - {name: account_name, label: Account Name, type: string, required: true, source: account}
+    - {name: lead_source, label: Lead Source, type: string, required: true, source: lead}
+    - {name: contact_role, label: Contact Role, type: string, required: true, source: notes}
+    - {name: stage, label: Stage, type: picklist, required: true, source: notes, values: [Prospecting, Qualification, Discovery, Evaluation, Proposal, Closed Lost]}
+    - {name: next_step, label: Next Step, type: string, required: true, source: notes}
+    - {name: next_step_date, label: Next Step Date, type: date, required: true, source: notes, future: true}
+    - {name: close_date, label: Estimated Close Date, type: date, required: false, source: notes, future: true}
+    - {name: amount, label: Amount (EUR), type: number, required: false, source: notes}
+output:
+  format: markdown
+schedule:
+  frequency: daily
+  accounts_per_run: 8

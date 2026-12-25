@@ -1,0 +1,78 @@
+# Blank config. Copy to config/<your-name>.yaml in your own folder, or run /configure.
+# Replace every value in <angle brackets>. One-line strings only.
+mode: "<live if you work for the seller, otherwise draft_only>"
+seller:
+  company: "<company>"
+  website: "<url or empty>"
+  products:
+    - id: "<short_id>"
+      name: "<product name>"
+      description: "<one line>"
+      capabilities: ["<capability>"]
+      buyers: ["<who buys it>"]
+vertical:
+  industry: "<industry>"
+  segments: ["<sub-segment, or * for any>"]
+geography:
+  countries: ["<country, or * for any>"]
+company_size:
+  segments: ["<startup | mid_market | enterprise>"]
+  employees: {min: 1, max: 100000}
+triggers:
+  # types: funding_round, grant, new_leader, job_posting, partnership_expansion, regulatory_approval, ai_in_reports, product_launch
+  - {type: "<type>", weight: 3, queries: ["<web search to run>"]}
+personas:
+  - role: "<job title>"
+    pains: ["<likely pain>"]
+    goals: ["<likely goal>"]
+use_cases:
+  - {function: "<team>", name: "<use case>", capability: "<capability>", product: "<short_id>"}
+fit_scoring:
+  weights: {triggers: 55, vertical: 20, geography: 15, size: 10}
+  trigger_saturation: 7
+  fresh_days: 90
+  max_age_days: 365
+  thresholds: {strong: 70, moderate: 50}
+methodology:
+  name: MEDDPICC
+  elements:
+    - {id: metrics, name: Metrics, weight: 2, required_for_ready: false, question: "What number would have to move for this to be worth doing, and what is it today?"}
+    - {id: economic_buyer, name: Economic buyer, weight: 2, required_for_ready: true, question: "Who signs off the budget for this?"}
+    - {id: decision_criteria, name: Decision criteria, weight: 1, required_for_ready: false, question: "What will you compare options on?"}
+    - {id: decision_process, name: Decision process, weight: 1, required_for_ready: false, question: "What are the steps from here to a decision, and who is in each?"}
+    - {id: paper_process, name: Paper process, weight: 1, required_for_ready: false, question: "What do legal, security and procurement need, and how long does it take?"}
+    - {id: identify_pain, name: Identify pain, weight: 2, required_for_ready: true, question: "What goes wrong today, and what does it cost you?"}
+    - {id: champion, name: Champion, weight: 2, required_for_ready: false, question: "Who inside wants this to happen and will push for it?"}
+    - {id: competition, name: Competition, weight: 1, required_for_ready: false, question: "What else are you considering, including doing nothing or building it?"}
+  status_points: {confirmed: 1, assumed: 0.5, unknown: 0}
+  ready_min_score: 60
+  disqualify_below: 0
+  disqualifiers:
+    - {id: no_need, description: "The buyer says there is no problem to solve"}
+    - {id: no_budget_this_year, description: "The buyer says there is no budget for at least 12 months"}
+    - {id: locked_in, description: "A competing solution was just bought or renewed for a long term"}
+exclusions:
+  companies: []
+  types: []
+outreach:
+  tone: "plain, specific, short; one question per message"
+  touches:
+    - {step: 1, channel: email, day: 1, max_words: 110, subject: true}
+    - {step: 2, channel: email, day: 4, max_words: 80, subject: true}
+    - {step: 3, channel: linkedin, day: 9, max_words: 50, subject: false}
+crm:
+  system: generic
+  fields:
+    - {name: account_name, label: Account Name, type: string, required: true, source: account}
+    - {name: lead_source, label: Lead Source, type: string, required: true, source: lead}
+    - {name: contact_role, label: Contact Role, type: string, required: true, source: notes}
+    - {name: stage, label: Stage, type: picklist, required: true, source: notes, values: [Prospecting, Qualification, Discovery, Evaluation, Proposal, Closed Lost]}
+    - {name: next_step, label: Next Step, type: string, required: true, source: notes}
+    - {name: next_step_date, label: Next Step Date, type: date, required: true, source: notes, future: true}
+    - {name: close_date, label: Estimated Close Date, type: date, required: false, source: notes, future: true}
+    - {name: amount, label: Amount (EUR), type: number, required: false, source: notes}
+output:
+  format: markdown
+schedule:
+  frequency: on_demand
+  accounts_per_run: 5

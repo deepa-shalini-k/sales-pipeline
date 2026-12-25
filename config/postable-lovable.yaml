@@ -1,0 +1,67 @@
+# Live config: the seller sends each message by hand. The plugin never sends.
+mode: live
+seller:
+  company: Postable
+  website: https://make-your-app-postable.lovable.app/
+  products:
+    - id: postable
+      name: Postable
+      description: "Paste a Lovable app URL and get a launch video for social media, with voiceover and captions"
+      capabilities: [launch video]
+      buyers: [solo builder, small team]
+vertical:
+  industry: apps built on Lovable
+  segments: ["*"]
+geography:
+  countries: ["*"]
+company_size:
+  segments: [startup]
+  employees: {min: 1, max: 10}
+triggers:
+  - {type: product_launch, weight: 5, queries: ["just launched my app built with Lovable", "Lovable showcase new app", "site:lovable.app launch announcement"]}
+personas:
+  - role: solo builder or small team
+    pains: ["Built the app but has no time or skill to make a launch video"]
+    goals: ["A launch post that shows what the app does"]
+use_cases:
+  - {function: Launch marketing, name: "Launch video for a LinkedIn, Instagram or YouTube post", capability: launch video, product: postable}
+fit_scoring:
+  weights: {triggers: 70, vertical: 10, geography: 10, size: 10}
+  trigger_saturation: 5
+  fresh_days: 30
+  max_age_days: 90
+  thresholds: {strong: 75, moderate: 50}
+methodology:
+  name: BANT
+  elements:
+    - {id: budget, name: Budget, weight: 1, required_for_ready: false, question: "Would you pay for a launch video, and roughly what?"}
+    - {id: authority, name: Authority, weight: 1, required_for_ready: true, question: "Do you decide how the app gets launched?"}
+    - {id: need, name: Need, weight: 2, required_for_ready: true, question: "How are you planning to show people what the app does?"}
+    - {id: timing, name: Timing, weight: 1, required_for_ready: false, question: "When do you want to post about it?"}
+  status_points: {confirmed: 1, assumed: 0.5, unknown: 0}
+  ready_min_score: 60
+  disqualify_below: 0
+  disqualifiers:
+    - {id: no_need, description: "The builder says they do not want a video"}
+exclusions:
+  companies: []
+  types: [agency]
+outreach:
+  tone: "one builder to another: friendly, concrete, no sales talk"
+  touches:
+    - {step: 1, channel: social_dm, day: 1, max_words: 70, subject: false}
+    - {step: 2, channel: social_dm, day: 4, max_words: 45, subject: false}
+    - {step: 3, channel: social_dm, day: 10, max_words: 35, subject: false}
+crm:
+  system: generic
+  fields:
+    - {name: account_name, label: App, type: string, required: true, source: account}
+    - {name: lead_source, label: Lead source, type: string, required: true, source: lead}
+    - {name: stage, label: Stage, type: picklist, required: true, source: notes, values: [Contacted, Replied, Trying it, Customer, Not interested]}
+    - {name: next_step, label: Next step, type: string, required: true, source: notes}
+    - {name: next_step_date, label: Next step date, type: date, required: false, source: notes, future: true}
+output:
+  format: csv
+schedule:
+  frequency: on_demand
+  accounts_per_run: 10

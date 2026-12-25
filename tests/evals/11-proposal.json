@@ -1,0 +1,28 @@
+{
+  "id": "11-proposal",
+  "company": "Quillon Pharma",
+  "call_date": "2026-10-21",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Quillon Pharma, 2026-10-21.\n\nAttendee: Helen, CIO.\nHelen said: \"Staff are using unapproved AI tools and our security team cannot control it.\"\nHelen said: \"I am the budget holder and I will sign.\"\nHelen said: \"Must have single sign-on, admin controls and EU data residency. That is how we will choose.\"\nHelen said: \"Please send a proposal. It goes to our architecture board, then to me.\"\nHelen said: \"Legal review of the contract takes about four weeks.\"\nHelen said: \"We want to sign by 2026-12-15. The budget is 90,000 euros.\"\nNext step: send the proposal by 2026-10-28.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "unknown",
+      "economic_buyer": "confirmed",
+      "decision_criteria": "confirmed",
+      "decision_process": "confirmed",
+      "paper_process": "confirmed",
+      "identify_pain": "confirmed",
+      "champion": "unknown",
+      "competition": "unknown"
+    },
+    "verdict": "nurture",
+    "disqualifiers": [],
+    "missing_required": [],
+    "must_be_null": [],
+    "values": {
+      "amount": 90000,
+      "close_date": "2026-12-15",
+      "next_step_date": "2026-10-28",
+      "stage": "Proposal"
+    }
+  }
+}

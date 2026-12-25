@@ -1,0 +1,35 @@
+{
+  "id": "05-locked-in",
+  "company": "Sable CRO",
+  "call_date": "2026-10-12",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Sable CRO, 2026-10-12.\n\nAttendee: Deirdre, Head of Quality.\nDeirdre said: \"Deviation triage takes my team two days per case, that hurts.\"\nDeirdre said: \"But we signed a three year contract for another AI platform last month and it covers this.\"\nNo next step. The opportunity is closed.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "confirmed",
+      "economic_buyer": "unknown",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "confirmed",
+      "champion": "unknown",
+      "competition": "confirmed"
+    },
+    "verdict": "disqualify",
+    "disqualifiers": [
+      "locked_in"
+    ],
+    "missing_required": [
+      "next_step",
+      "next_step_date"
+    ],
+    "must_be_null": [
+      "amount",
+      "close_date",
+      "next_step",
+      "next_step_date"
+    ],
+    "values": {
+      "stage": "Closed Lost"
+    }
+  }
+}

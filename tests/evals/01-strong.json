@@ -1,0 +1,29 @@
+{
+  "id": "01-strong",
+  "company": "Norvale Therapeutics",
+  "call_date": "2026-10-06",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Norvale Therapeutics, 2026-10-06.\n\nAttendee: Priya Raman, VP Clinical Operations.\nPriya said: \"Drafting a study protocol takes us nine weeks and we lose sites because of it.\"\nPriya said: \"We need that down to five weeks by next summer.\"\nPriya said: \"I hold the budget for this and I sign it off myself up to 200,000 euros.\"\nPriya said: \"We will judge options on accuracy against our templates, EU data residency and audit logs.\"\nPriya said: \"Steps are a four week pilot, then IT security review, then I approve.\"\nPriya said: \"Procurement needs a data processing agreement and a security questionnaire, about six weeks.\"\nPriya said: \"I have already booked our IT security lead for next week and I will push this internally.\"\nPriya said: \"We are also trialling a tool from another vendor, and building in-house is the other option.\"\nAgreed next step: pilot scoping workshop on 2026-10-20. Priya is the contact. We are exploring their process now.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "confirmed",
+      "economic_buyer": "confirmed",
+      "decision_criteria": "confirmed",
+      "decision_process": "confirmed",
+      "paper_process": "confirmed",
+      "identify_pain": "confirmed",
+      "champion": "confirmed",
+      "competition": "confirmed"
+    },
+    "verdict": "ready_for_ae",
+    "disqualifiers": [],
+    "missing_required": [],
+    "must_be_null": [
+      "amount",
+      "close_date"
+    ],
+    "values": {
+      "next_step_date": "2026-10-20",
+      "stage": "Discovery"
+    }
+  }
+}

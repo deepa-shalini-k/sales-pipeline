@@ -1,0 +1,29 @@
+{
+  "id": "15-evaluation",
+  "company": "Tessel Biotech",
+  "call_date": "2026-10-28",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Tessel Biotech, 2026-10-28.\n\nAttendee: Noor, Head of R&D Informatics, and the CFO.\nThe CFO said: \"I approve this spend. It comes out of my budget.\"\nNoor said: \"We are testing two tools side by side right now, yours and one other.\"\nNoor said: \"Pass mark is 95 percent agreement with our manual review.\"\nNoor said: \"Manual review costs us two full-time people.\"\nNoor said: \"I am running the pilot and I will recommend whichever passes.\"\nNoor said: \"Decision is made at the December steering committee after the pilot report.\"\nNext step: pilot results review on 2026-11-18.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "confirmed",
+      "economic_buyer": "confirmed",
+      "decision_criteria": "confirmed",
+      "decision_process": "confirmed",
+      "paper_process": "unknown",
+      "identify_pain": "confirmed",
+      "champion": "assumed",
+      "competition": "confirmed"
+    },
+    "verdict": "ready_for_ae",
+    "disqualifiers": [],
+    "missing_required": [],
+    "must_be_null": [
+      "amount",
+      "close_date"
+    ],
+    "values": {
+      "next_step_date": "2026-11-18",
+      "stage": "Evaluation"
+    }
+  }
+}

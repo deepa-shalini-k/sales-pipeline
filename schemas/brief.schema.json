@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Account research brief",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "business_lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "retrieved": {
+            "type": "string"
+          },
+          "published": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "claim"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "retrieved": {
+            "type": "string"
+          },
+          "published": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "claim"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "ai_maturity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "retrieved": {
+            "type": "string"
+          },
+          "published": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "claim"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "buying_functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "function": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "function",
+          "rationale",
+          "fact_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "personas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "role",
+          "rationale"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "topic",
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "company",
+    "as_of",
+    "business_lines",
+    "triggers",
+    "ai_maturity",
+    "buying_functions",
+    "personas",
+    "unknowns"
+  ],
+  "additionalProperties": false
+}

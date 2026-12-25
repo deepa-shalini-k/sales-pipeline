@@ -1,0 +1,31 @@
+{
+  "id": "07-bad-date",
+  "company": "Ilmar Genomics",
+  "call_date": "2026-10-14",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Ilmar Genomics, 2026-10-14.\n\nAttendee: Anna, Chief Data Officer.\nAnna said: \"Our AI pilots never reach production and the board has noticed.\"\nAnna said: \"I own the data platform budget and approve purchases.\"\nNext step: technical deep dive with her team on 31 November 2026. Anna is our contact. We explored their pains and process.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "unknown",
+      "economic_buyer": "confirmed",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "confirmed",
+      "champion": "unknown",
+      "competition": "unknown"
+    },
+    "verdict": "nurture",
+    "disqualifiers": [],
+    "missing_required": [
+      "next_step_date"
+    ],
+    "must_be_null": [
+      "amount",
+      "close_date",
+      "next_step_date"
+    ],
+    "values": {
+      "stage": "Discovery"
+    }
+  }
+}

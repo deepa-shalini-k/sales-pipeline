@@ -1,0 +1,29 @@
+{
+  "id": "13-competition-build",
+  "company": "Meridian Trials",
+  "call_date": "2026-10-26",
+  "notes": "FICTIONAL SAMPLE. Invented company and people.\nCall with Meridian Trials, 2026-10-26.\n\nAttendee: Claire, Head of Data.\nClaire said: \"Our engineers want to build this themselves on open source models.\"\nClaire said: \"Data cleaning for each trial takes a full month and clients complain.\"\nClaire said: \"Time per trial is the number I care about, we need it at two weeks.\"\nNext step: technical session on 2026-11-03. We are exploring pain and process.\n",
+  "expected": {
+    "statuses": {
+      "metrics": "confirmed",
+      "economic_buyer": "unknown",
+      "decision_criteria": "unknown",
+      "decision_process": "unknown",
+      "paper_process": "unknown",
+      "identify_pain": "confirmed",
+      "champion": "unknown",
+      "competition": "confirmed"
+    },
+    "verdict": "nurture",
+    "disqualifiers": [],
+    "missing_required": [],
+    "must_be_null": [
+      "amount",
+      "close_date"
+    ],
+    "values": {
+      "next_step_date": "2026-11-03",
+      "stage": "Discovery"
+    }
+  }
+}

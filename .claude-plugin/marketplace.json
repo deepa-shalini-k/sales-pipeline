@@ -1,0 +1,8 @@
+{
+  "name": "deepa-shalini-k",
+  "description": "Plugins by Deepa Shalini K",
+  "owner": { "name": "Deepa Shalini K" },
+  "plugins": [
+    { "name": "sales-pipeline", "source": "./", "description": "Config-driven sales development pipeline" }
+  ]
+}
