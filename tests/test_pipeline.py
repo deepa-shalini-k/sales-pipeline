@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -140,6 +141,12 @@ class Digest(Case):
 
     def test_formula_cells_are_neutralised(self):
         self.assertEqual(core.csv_safe("=1+1"), "'=1+1")
+
+
+class Links(Case):
+    def test_no_network_is_not_reported_as_broken(self):
+        with mock.patch("urllib.request.urlopen", side_effect=OSError("offline")):
+            self.assertEqual(accounts.check_links(["https://example.com/a"])[0]["state"], "not checked, open by hand")
 
 
 class Drafts(Case):

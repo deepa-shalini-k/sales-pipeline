@@ -240,6 +240,7 @@ def check_links(urls, timeout=20):
             status = exc.code
         except Exception as exc:  # network errors vary by platform
             status = type(exc).__name__
-        state = "ok" if status == 200 else "blocked, open by hand" if status in (401, 403, 405, 429, 999) else "BROKEN"
+        # Only a missing page is broken. No network (as in a sandbox) or a refusal proves nothing about the link.
+        state = "ok" if status == 200 else "BROKEN" if status in (404, 410) else "not checked, open by hand"
         results.append({"url": url, "status": status, "state": state})
     return results
